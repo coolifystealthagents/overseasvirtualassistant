@@ -108,60 +108,155 @@ export type ResearchPost = {
 
 export const blogPosts: BlogPost[] = [
   {
-    slug: 'philippines-virtual-assistant-secure-access-handoff',
-    title: 'Secure account handoff for a Philippines virtual assistant',
-    excerpt: 'A practical access plan for Filipino virtual assistants, with named accounts, MFA, least-access roles, review logs, and a clean offboarding checklist.',
-    minutes: 13,
-    updated: '2026-07-27',
-    takeaways: [],
-    sections: [],
-    faqs: [],
-    sources: [],
+    "slug": "philippines-virtual-assistant-calendar-management",
+    "title": "When is calendar management a good Philippines virtual assistant role?",
+    "excerpt": "Use rules for scheduling, time zones, and protected work without silently setting priorities.",
+    "minutes": 8,
+    "updated": "2026-08-17",
+    "takeaways": [
+      "Publish meeting and exception rules.",
+      "Show time zones and buffers.",
+      "Escalate priority conflicts."
+    ],
+    "sections": [
+      {
+        "heading": "Delegate coordination",
+        "body": "The assistant can propose times, collect availability, add agendas, and protect known focus blocks. The owner decides which commitment wins in a conflict."
+      },
+      {
+        "heading": "Make time zones explicit",
+        "body": "Use local time and written dates for important meetings. Travel and daylight-saving changes are reasons to confirm, not assumptions."
+      },
+      {
+        "heading": "Record exceptions",
+        "body": "Moving recurring meetings, shortening buffers, or accepting unfamiliar invites should be visible in the handoff."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can the assistant decline meetings?",
+        "answer": "Only within pre-approved categories; ambiguous invitations go to the owner."
+      }
+    ],
+    "sources": [
+      {
+        "name": "National Institute of Standards and Technology",
+        "url": "https://www.nist.gov/itl/smallbusinesscyber",
+        "note": "small-business security context"
+      }
+    ]
   },
   {
-    slug: 'philippines-virtual-assistant-night-shift-guide',
-    title: 'How to manage a Philippines virtual assistant night shift',
-    excerpt: 'A practical guide to overnight coverage, handoffs, fatigue controls, secure access, and morning review for a Filipino virtual assistant.',
-    minutes: 12,
-    updated: '2026-07-25',
-    takeaways: [],
-    sections: [],
-    faqs: [],
-    sources: [],
-  },];
-
-import { dailyBlogPosts, newDailyBlogPosts, secondDailyBlogPosts } from './daily-content';
-import { aug11BlogPosts } from './aug11-blog';
-import { aug13BlogPosts } from './aug13-blog';
-import { aug14BlogPosts } from './aug14-blog';
-import { aug17BlogPosts } from './aug17-blog';
-import { aug18BlogPosts } from './aug18-blog';
-import { aug18ArticleBriefVersionControl } from './aug18-article-brief-version-control';
-import { aug18ArticleSampleCalibration } from './aug18-article-sample-calibration';
-import { aug18BriefQuestionRouting } from './aug18-brief-question-routing';
-import { aug18ArticleCorrectionControl } from './aug18-article-correction-control';
-import { august31BlogPosts } from './august-31-content';
-import { september1BlogPosts } from './september-1-content';
-import { september2BlogPosts } from './september-2-content';
-blogPosts.push(...aug17BlogPosts, ...aug14BlogPosts, ...aug13BlogPosts, ...aug11BlogPosts, ...dailyBlogPosts, ...newDailyBlogPosts, ...secondDailyBlogPosts);
-const rejectedAug18Routes = new Set([
-  'philippines-virtual-assistant-content-refresh-audit',
-  'philippines-virtual-assistant-content-qa-sampling',
-  'philippines-virtual-assistant-content-brief-exceptions',
-  'philippines-virtual-assistant-editorial-scorecard',
-]);
-blogPosts.push(
-  ...aug18BlogPosts.filter((post) => !rejectedAug18Routes.has(post.slug)),
-  aug18ArticleBriefVersionControl,
-  aug18ArticleSampleCalibration,
-  aug18BriefQuestionRouting,
-  aug18ArticleCorrectionControl,
-);
-blogPosts.push(...august31BlogPosts);
-blogPosts.push(...september1BlogPosts);
-blogPosts.push(...september2BlogPosts);
-// Keep the family index newest-first so newly published material is discoverable.
-blogPosts.sort((a, b) => b.updated.localeCompare(a.updated));
+    "slug": "philippines-virtual-assistant-remote-onboarding",
+    "title": "What should a remote assistant’s first week include?",
+    "excerpt": "An onboarding sequence that builds context, safe access, and review habits before broader delegation.",
+    "minutes": 10,
+    "updated": "2026-08-17",
+    "takeaways": [
+      "Start with one bounded assignment.",
+      "Grant only needed access.",
+      "Use feedback before adding volume."
+    ],
+    "sections": [
+      {
+        "heading": "Explain context",
+        "body": "Connect the task to the customer, definition of done, examples, and escalation path; a tool list is not a role."
+      },
+      {
+        "heading": "Supervise one task",
+        "body": "Review an end-to-end result together and clarify the instructions before expanding the queue."
+      },
+      {
+        "heading": "Expand access deliberately",
+        "body": "Use individual accounts and review permissions as responsibilities change."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "When should responsibility expand?",
+        "answer": "When the assistant can explain accurate outcomes, boundaries, evidence, and escalation—not merely after a number of days."
+      }
+    ],
+    "sources": [
+      {
+        "name": "National Institute of Standards and Technology",
+        "url": "https://www.nist.gov/itl/smallbusinesscyber",
+        "note": "small-business security context"
+      }
+    ]
+  },
+  {
+    "slug": "philippines-virtual-assistant-travel-planning",
+    "title": "Travel planning support from a Philippines virtual assistant",
+    "excerpt": "Define research, itinerary, calendar, and confirmation tasks while keeping final bookings under the right approval.",
+    "minutes": 12,
+    "updated": "2026-08-12",
+    "takeaways": [
+      "Define the finished handoff and the decisions that still belong to the owner.",
+      "Start with representative examples and the smallest access level that fits the work.",
+      "Review real results early, then widen the role only when quality is dependable."
+    ],
+    "sections": [
+      {
+        "heading": "Scope the first assignment",
+        "body": "Travel planning support from a Philippines virtual assistant works best when the first assignment has a named owner, a clear starting point, and a finished output. Define research, itinerary, calendar, and confirmation tasks while keeping final bookings under the right approval. Write down what the assistant may complete alone and what must pause for review.",
+        "bullets": [
+          "Name the records, tools, and information needed.",
+          "Show examples of an acceptable result.",
+          "Set a stop rule for missing context or an unusual request."
+        ]
+      },
+      {
+        "heading": "Give context without giving away every decision",
+        "body": "A useful handoff explains the customer or business context, the expected response, and the source of truth. Keep sensitive commitments, professional judgment, and exceptions with the owner or an authorized manager. This makes the role useful without making the assistant guess.",
+        "bullets": [
+          "Use plain language for priorities and response windows.",
+          "List the questions that require escalation.",
+          "Keep approvals visible in the same place as the work."
+        ]
+      },
+      {
+        "heading": "Review the first real work",
+        "body": "Look at a small set of completed items during the first week. Check accuracy, tone, completeness, and whether the handoff contains enough information for the next person to act. Correct the instruction when a recurring mistake points to an unclear rule."
+      },
+      {
+        "heading": "Protect access and continuity",
+        "body": "Use individual accounts where possible, enable multi-factor authentication, and give access only to the systems needed for the assignment. Keep a simple record of open items and ownership so work can continue through a missed shift or a change in scope."
+      },
+      {
+        "heading": "End with a clean next step",
+        "body": "The assistant should report completed work, unresolved questions, exceptions, and anything waiting for approval. A short, consistent handoff lets the manager decide what to release, revise, or pause without retracing the entire task."
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What should be delegated first?",
+        "answer": "Start with repeatable, reviewable work that has a clear output and a safe pause point when context is missing."
+      },
+      {
+        "question": "Who owns the final decision?",
+        "answer": "A named owner or authorized manager should keep sensitive commitments, exceptions, and decisions that require professional judgment."
+      }
+    ],
+    "sources": [
+      {
+        "name": "U.S. Small Business Administration",
+        "url": "https://www.sba.gov/business-guide/manage-your-business/hire-manage-employees",
+        "note": "planning and managing a small-business team"
+      },
+      {
+        "name": "National Institute of Standards and Technology",
+        "url": "https://www.nist.gov/itl/smallbusinesscyber",
+        "note": "small-business cybersecurity practices"
+      }
+    ],
+    "internalLinks": [
+      "/services",
+      "/contact"
+    ],
+    "cta": "Need help defining the role? Share the task lane, tools, schedule, and owner rules with our staffing team."
+  }
+];
 
 export const staffingOffer = {
   partner: 'our staffing team',
