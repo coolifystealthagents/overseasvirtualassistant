@@ -5,11 +5,11 @@ import { site } from '../../data';
 import { serviceGuides } from './service-guides';
 import './service-detail.css';
 
-export function generateStaticParams() {
+function originalParams() {
   return refreshContent.services.map((service) => ({ slug: service.slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+async function originalMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const service = refreshContent.services.find((item) => item.slug === slug);
   if (!service) return {};
@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return { title: service.title, description: service.summary, alternates: { canonical: url }, openGraph: { title: service.title, description: service.summary, url, type: 'website', images: [{ url: `${site.url}${service.image}`, alt: service.imageAlt }] } };
 }
 
-export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
+async function OriginalService({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const service = refreshContent.services.find((item) => item.slug === slug);
   const guide = serviceGuides[slug];
@@ -60,3 +60,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
     <section className="ov-guide-cta"><div className="ov-guide-wrap"><p className="ov-guide-kicker">Plan the role</p><h2>Bring the work. We will help define the handoff.</h2><p>Share the tasks, tools, hours and decisions involved. We can shape a practical Philippines-based role around them.</p><a className="ov-guide-button" href={`/contact-us?role=${slug}`}>Contact Us about {service.title} <span aria-hidden="true">{'\u2197'}</span></a></div></section>
   </main><Footer /></>;
 }
+import {serviceRecords,serviceMeta,ServiceGuide} from "../_guide/Guide";
+type ServiceProps=Parameters<typeof OriginalService>[0];
+export async function generateStaticParams(){const previous=await originalParams();return [...new Set([...previous.map(item=>item.slug),...Object.keys(serviceRecords)])].map(slug=>({slug}));}
+export async function generateMetadata(props:ServiceProps){const {slug}=await props.params;return Object.prototype.hasOwnProperty.call(serviceRecords,slug)?serviceMeta(serviceRecords[slug]):originalMetadata(props);}
+export default async function PublishedService(props:ServiceProps){const {slug}=await props.params;return Object.prototype.hasOwnProperty.call(serviceRecords,slug)?<ServiceGuide page={serviceRecords[slug]}/>:OriginalService(props);}
