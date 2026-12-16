@@ -334,3 +334,9 @@ form.card .btn{background:var(--coral);color:var(--ink);border:1px solid var(--i
 html:root body main > article.section > section.final-cta > p.eyebrow{color:#061216!important}
 html:root body main > section.final-cta > p.eyebrow{color:#061216!important}
 html:root body main > section.section > div.container > nav.pagination > a.active{color:#1a1a1a!important}
+
+/* Leave the description available to screen readers. */
+html:root body main figure.rf-hero-photo > figcaption:not(:has(a,button,input,h1,h2,h3,blockquote)),
+html:root body main figure.sv-hero-photo > figcaption:not(:has(a,button,input,h1,h2,h3,blockquote)){position:absolute!important;inset:auto!important;width:1px!important;height:1px!important;min-height:0!important;min-width:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;margin:-1px!important;padding:0!important;border:0!important;box-shadow:none!important;pointer-events:none!important}
+html:root body main figure.rf-hero-photo,
+html:root body main figure.sv-hero-photo{border-bottom:0!important;padding-bottom:0!important}
