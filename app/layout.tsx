@@ -46,5 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     data-website-id="dc_cbc53hqg74kjji"
     data-domain="overseasvirtualassistant.com"
     strategy="afterInteractive"
-  /></body></html>;
+  /><PostCoverAssets /></body></html>;
 }
+
+import PostCoverAssets from "./PostCoverAssets";
