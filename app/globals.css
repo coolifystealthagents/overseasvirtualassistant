@@ -328,3 +328,9 @@ form.card .btn{background:var(--coral);color:var(--ink);border:1px solid var(--i
 .oct22-body th,.oct22-body td{border:1px solid #d8e0dc;padding:9px 11px;text-align:left;font-size:14px;line-height:1.5}
 .oct22-body th{background:#f2f6f4;font-weight:800}
 .oct22-body h2{margin-top:1.9em}
+
+
+/* Contrast for editorial labels, controls and section headings */
+html:root body main > article.section > section.final-cta > p.eyebrow{color:#061216!important}
+html:root body main > section.final-cta > p.eyebrow{color:#061216!important}
+html:root body main > section.section > div.container > nav.pagination > a.active{color:#1a1a1a!important}
