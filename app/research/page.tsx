@@ -19,7 +19,7 @@ export default function Research() {
   return (
     <>
       <Header />
-      <main className="fleet-main">
+      <main className="fleet-main"><div dangerouslySetInnerHTML={{__html:"<div style=\"margin:32px auto;max-width:1080px;padding:0 5%\"><a href=\"/research/hire-overseas-virtual-assistant\" style=\"display:flex;align-items:center;flex-wrap:wrap;gap:24px;color:rgb(32, 43, 47);padding:20px;background:white;border:1px solid #d6dce0;text-decoration:none\"><img src=\"/rs-data/hire-overseas-virtual-assistant.webp\" alt=\"\" width=\"1200\" height=\"630\" style=\"width:min(100%,300px);height:auto;margin:0\"><span style=\"flex:1 1 240px;display:grid;gap:10px\"><b style=\"font-size:12px;line-height:1.4;letter-spacing:.1em\">DECEMBER 2026 &nbsp; / &nbsp; RESEARCH</b><strong style=\"font-family:'Cabinet Grotesk', sans-serif;font-size:clamp(22px,3vw,32px);line-height:1.22\">Hiring overseas assistants: How much shared time is enough?</strong><span>Read the study &rarr;</span></span></a></div>"}}/>
         <section className="fleet-hero">
           <div className="container">
             <p className="eyebrow">Research library</p>
