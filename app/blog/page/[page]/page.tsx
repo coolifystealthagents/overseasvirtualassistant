@@ -1,3 +1,4 @@
+import { withPageSharing } from "../../../lib/page-metadata";
 import { blogPosts } from "../../../data";
 import { BlogListing, PAGE_SIZE } from "../../blog-listing";
 import type { Metadata } from "next";
@@ -14,10 +15,10 @@ export async function generateMetadata({
   params: Promise<{ page: string }>;
 }): Promise<Metadata> {
   const { page } = await params;
-  return {
+  return withPageSharing({
     title: `Blog, Page ${page}`,
-    alternates: { canonical: page === "1" ? "/blog" : `/blog/page/${page}` },
-  };
+    description: "Guides for planning Philippines-based staffing.",
+  }, page === "1" ? "/blog" : `/blog/page/${page}`);
 }
 export default async function NumberedBlogPage({
   params,

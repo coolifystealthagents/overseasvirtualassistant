@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   icons: { icon: '/logo.svg', shortcut: '/logo.svg', apple: '/logo.svg' },
   manifest: '/manifest.webmanifest',
   openGraph: { title: 'Overseas Virtual Assistant', description: 'Hire Filipino virtual assistants based in the Philippines with a clear role, shift, and review plan.', url: site.url, siteName: 'Overseas Virtual Assistant', type: 'website', images: [{url:'/images/remote-onboarding.jpg',alt:'Remote onboarding planning'}] },
-  twitter: { card: 'summary_large_image', title: 'Overseas Virtual Assistant', description: 'Plan a Filipino virtual assistant role around the work, shift, and review needs.' },
+  twitter: { card: 'summary_large_image' },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
