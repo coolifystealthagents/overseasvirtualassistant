@@ -8,7 +8,13 @@ test('global navigation is exactly Home, Services, Contact Us plus the required 
   const header = read('app/site-header.tsx');
   assert.match(header, /const links = \[\['Home','\/'\],\['Services','\/services'\],\['Contact Us','\/contact-us'\]\]/);
   assert.match(header, /Powered by <a[^>]+>StealthAgents<\/a>/);
-  assert.match(read('app/components.tsx'), /Powered by <a[^>]+>StealthAgents<\/a>/);
+  const shell = read('app/_refresh/Shell.tsx');
+  const nav = shell.match(/<nav className="rf-nav"[^>]*>(.*?)<\/nav>/s)?.[1] ?? '';
+  assert.deepEqual([...nav.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)].map((match) => match.slice(1)), [
+    ['/', 'Home'], ['/services', 'Services'], ['/contact-us', 'Contact Us'],
+  ]);
+  assert.match(shell, /className="rf-powered" href="https:\/\/stealthagents\.com\/">Powered by StealthAgents<\/a>/);
+  assert.match(read('app/components.tsx'), /export function Header[^\n]*<ShellHeader\/>/);
 });
 
 test('contact page preserves the mandated visible label sequence and trust evidence', () => {
@@ -19,14 +25,26 @@ test('contact page preserves the mandated visible label sequence and trust evide
   assert.match(form, /Start Today With Stealth Agents/);
   assert.match(form, /data-acr-managed="react"/);
   const page = read('app/contact-us/page.tsx');
-  assert.match(page, /<TestimonialsRail contact/);
-  assert.match(page, /Official team, Bacolod/);
-  assert.match(page, /stealth-agents-team\.webp/);
-  assert.match(page, /stealth-agents-logo-black\.png/);
+  assert.match(page, /import Contact from '\.\.\/_refresh\/Contact'/);
+  assert.match(page, /export default Contact/);
+  const contact = read('app/_refresh/Contact.tsx');
+  assert.match(contact, /<StandardContactForm endpoint="\/api\/contact" encoding="form"\/>/);
+  assert.match(contact, /<Reviews\/>/);
+  assert.match(contact, /<Team\/>/);
+  const experience = read('app/_refresh/Experience.tsx');
+  assert.match(experience, /src="\/refresh\/team-bacolod\.jpg" alt="The official StealthAgents team together in Bacolod, Philippines"/);
+  assert.match(experience, /Reviews of our parent company, StealthAgents/);
+  assert.match(read('app/_refresh/Shell.tsx'), /src="\/refresh\/stealth-agents-parent\.png"/);
   const provenance = JSON.parse(read('app/review-provenance.json'));
   assert.equal(provenance.records.length, 10);
   assert.equal(new Set(provenance.records.map((record) => record.name)).size, 10);
   assert.ok(provenance.records.every((record) => record.body && record.detail && record.headline));
+  const reviewSection = experience.slice(experience.indexOf('export function Reviews()'), experience.indexOf('export function Team()'));
+  const publishedReviews = [...reviewSection.matchAll(/\['([^']+)','([^']+)'\]/g)];
+  assert.equal(publishedReviews.length, 3);
+  for (const [, name, quote] of publishedReviews) {
+    assert.ok(provenance.records.some((record) => record.name === name && record.body === quote), `unverified published review: ${name}`);
+  }
 });
 
 test('lead endpoint validates, rate limits, rejects spam, and forwards to the configured backend', () => {
@@ -40,9 +58,20 @@ test('lead endpoint validates, rate limits, rejects spam, and forwards to the co
 test('conversion sequence, services, and long-form editorial controls remain explicit', () => {
   assert.match(read('app/thank-you/page.tsx'), /Next, choose a time for your consultation/);
   assert.match(read('app/thanks-whats-next/page.tsx'), /What happens next/);
-  assert.match(read('app/services/[slug]/page.tsx'), /A visible route from request to review/);
-  assert.match(read('app/services/[slug]/page.tsx'), /Boundaries and quality controls/);
-  assert.match(read('app/services/[slug]/page.tsx'), /Adjacent service field guides/);
+  const servicePage = read('app/services/[slug]/page.tsx');
+  assert.match(servicePage, /serviceRecords/);
+  assert.match(servicePage, /<ServiceGuide page=\{serviceRecords\[slug\]\}/);
+  const serviceGuides = JSON.parse(read('app/services/_guide/pages.json'));
+  assert.ok(Object.keys(serviceGuides).length > 0, 'published service guides are present');
+  for (const [slug, guide] of Object.entries(serviceGuides)) {
+    assert.equal(new URL(guide.url).pathname, `/services/${slug}`);
+    for (const section of ['scope', 'handoff', 'workflow', 'questions']) {
+      assert.ok(guide.html.includes(`id="${section}"`), `${slug}: missing ${section}`);
+      assert.ok(guide.html.includes(`href="#${section}"`), `${slug}: missing ${section} navigation`);
+    }
+    assert.match(guide.html, /approval limits/i, `${slug}: decision boundary`);
+    assert.match(guide.html, /href="https:\/\/overseasvirtualassistant\.com\/contact-us"/, `${slug}: contact CTA`);
+  }
   const enhancer = read('app/article-enhancer.tsx');
   assert.match(enhancer, /\^\\\/\(blog\|research\)/);
   assert.doesNotMatch(enhancer, /querySelector<HTMLElement>\('main article,/);
@@ -79,18 +108,22 @@ test('visible application source contains no em dash or spaced double hyphen', (
 });
 
 test('homepage hero is one clean visual without decorative boxes or numbering', () => {
-  const home = read('app/page.tsx');
-  const css = read('app/globals.css');
+  const experience = read('app/_refresh/Experience.tsx');
+  const hero = experience.slice(experience.indexOf('function Hero('), experience.indexOf('function Work('));
+  const css = read('app/_refresh/refresh.css');
   for (const forbidden of ['ova-photo-caption', 'ova-float-top', 'ova-float-bottom', 'ova-orbit', 'padStart(2', 'ova-zone-index']) {
-    assert.ok(!home.includes(forbidden), `homepage still contains ${forbidden}`);
+    assert.ok(!hero.includes(forbidden), `homepage still contains ${forbidden}`);
   }
-  for (const legacyStyle of ['.ova-photo-caption', '.ova-float{', '.ova-orbit{']) {
-    assert.ok(!css.includes(legacyStyle), `legacy boxed-hero style remains: ${legacyStyle}`);
+  assert.ok(!/\b0[1-9]\s*\//.test(hero), 'homepage still contains a decorative zero-padded section label');
+  assert.equal((hero.match(/<figure className="rf-hero-photo">/g) || []).length, 1);
+  assert.match(hero, /src="\/refresh\/home-hero-executive-1280\.webp"/);
+  assert.match(hero, /href="\/contact-us"[^>]*>\{services \? 'Find your support' : 'Book a free consultation'\}/);
+  assert.ok(!hero.includes('filipino-virtual-assistant-workday.svg'), 'boxed SVG hero asset is still in use');
+  for (const width of [480, 800, 1280, 1600]) {
+    assert.ok(hero.includes(`/refresh/home-hero-executive-${width}.webp ${width}w`), `missing responsive source ${width}`);
+    assert.ok(existsSync(new URL(`../public/refresh/home-hero-executive-${width}.webp`, import.meta.url)));
   }
-  assert.ok(!/\b0[1-9]\s*\//.test(home), 'homepage still contains a decorative zero-padded section label');
-  assert.match(css, /\.ova-photo-shell\{[^}]*background:transparent[^}]*border:0[^}]*box-shadow:none/);
-  assert.match(css, /\.ova-photo-shell img\{[^}]*padding:0[^}]*background:transparent/);
-  assert.match(home, /src="\/images\/stealth-agents-team\.webp"/);
-  assert.ok(!home.includes('filipino-virtual-assistant-workday.svg'), 'boxed SVG hero asset is still in use');
-  assert.match(home, /href="\/contact-us">Request a staffing plan/);
+  assert.match(css, /\.rf-atlas\.rf-home-page \.rf-hero-grid\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\) minmax\(0, 1\.06fr\)/);
+  assert.match(css, /\.rf-atlas\.rf-home-page \.rf-hero-photo img\s*\{[^}]*object-fit:\s*cover/);
+  assert.match(experience, /src="\/refresh\/team-bacolod\.jpg"/);
 });

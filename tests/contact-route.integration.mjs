@@ -3,21 +3,27 @@ import assert from 'node:assert/strict';
 import http from 'node:http';
 import { spawn } from 'node:child_process';
 
-const appPort = 43129;
-const upstreamPort = 43130;
-const appBase = `http://127.0.0.1:${appPort}`;
-const upstreamBase = `http://127.0.0.1:${upstreamPort}`;
+let appBase;
 let app;
 let upstream;
 let upstreamCalls = [];
 
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-async function waitFor(url, attempts = 80) {
+async function waitForApp(child, attempts = 80) {
+  let stdout = '';
+  let stderr = '';
+  child.stdout.on('data', (chunk) => { stdout += chunk; });
+  child.stderr.on('data', (chunk) => { stderr += chunk; });
   for (let i = 0; i < attempts; i += 1) {
-    try { const response = await fetch(url); if (response.ok) return; } catch {}
+    if (child.exitCode !== null) throw new Error(`Next.js exited during startup: ${stderr}`);
+    // Only send requests to the address announced by this test's own server.
+    const match = stdout.match(/Local:\s+(http:\/\/127\.0\.0\.1:\d+)/);
+    if (match) {
+      try { const response = await fetch(match[1]); if (response.ok) return match[1]; } catch {}
+    }
     await delay(250);
   }
-  throw new Error(`Timed out waiting for ${url}`);
+  throw new Error(`Timed out waiting for the isolated Next.js server: ${stderr}`);
 }
 
 function fields(email = 'accepted@example.com') {
@@ -34,7 +40,7 @@ async function submit(body, headers = {}) {
     method: 'POST',
     headers: {
       origin: appBase,
-      host: `127.0.0.1:${appPort}`,
+      host: new URL(appBase).host,
       'sec-fetch-site': 'same-origin',
       'content-type': 'application/x-www-form-urlencoded',
       'x-real-ip': `198.51.100.${Math.floor(Math.random() * 180) + 20}`,
@@ -65,15 +71,14 @@ test.before(async () => {
       response.end(JSON.stringify({ ok: true }));
     }
   });
-  await new Promise((resolve) => upstream.listen(upstreamPort, '127.0.0.1', resolve));
-  app = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-H', '127.0.0.1', '-p', String(appPort)], {
+  await new Promise((resolve) => upstream.listen(0, '127.0.0.1', resolve));
+  const upstreamBase = `http://127.0.0.1:${upstream.address().port}`;
+  app = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-H', '127.0.0.1', '-p', '0'], {
     cwd: new URL('..', import.meta.url),
-    env: { ...process.env, LEAD_AUTH_TOKEN: 'integration-secret', LEAD_INGEST_URL: `${upstreamBase}/leads`, MATTERMOST_WEBHOOK_URL: '' },
+    env: { ...process.env, NEXT_TELEMETRY_DISABLED: '1', LEAD_AUTH_TOKEN: 'integration-secret', LEAD_INGEST_URL: `${upstreamBase}/leads`, MATTERMOST_WEBHOOK_URL: '' },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
-  let stderr = '';
-  app.stderr.on('data', (chunk) => { stderr += chunk; });
-  try { await waitFor(appBase); } catch (error) { throw new Error(`${error.message}\n${stderr}`); }
+  appBase = await waitForApp(app);
 });
 
 test.after(async () => {

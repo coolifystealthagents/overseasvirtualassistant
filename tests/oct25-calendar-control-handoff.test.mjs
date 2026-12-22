@@ -1,19 +1,27 @@
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
-const source = fs.readFileSync('app/october-25-research.ts', 'utf8');
+const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const slug = 'overseasvirtualassistant-measuring-response-time-for-calendar-control';
-const start = source.indexOf(`"slug": "${slug}"`);
-const end = source.indexOf('\n  },\n  {', start);
-const record = source.slice(start, end);
+const guideSlug = 'calendar-and-inbox-management';
 
-test('calendar-control research keeps a precise calendar-and-inbox handoff', () => {
-  assert.notEqual(start, -1, 'target research record is present');
-  assert.match(record, /"updated": "2026-10-26"/);
-  assert.match(record, /"href": "\/services\/calendar-and-inbox-management"/);
-  assert.match(record, /"label": "Set up calendar and inbox support"/);
-  assert.match(record, /The owner keeps priority, schedule-change, travel, and exception decisions\./);
-  assert.match(record, /"internalLinks": \[\s*"\/services\/calendar-and-inbox-management",\s*"\/contact"\s*\]/);
-  assert.doesNotMatch(record, /"href": "\/services"/);
+test('pruned calendar-control research stays unpublished and the calendar handoff remains available', () => {
+  // The December 8 approved content pruning removed this historical research post.
+  const research = read('app/fleet-content.ts');
+  const researchPage = read('app/research/[slug]/page.tsx');
+  const listing = read('app/research/page.tsx');
+  const sitemap = read('app/sitemap.xml/route.ts');
+  for (const source of [research, listing, sitemap]) assert.ok(!source.includes(slug), 'retired research is not listed');
+  assert.match(researchPage, /generateStaticParams\(\) \{ return researchPosts\.map/);
+  assert.match(researchPage, /if \(!post\) notFound\(\)/);
+  assert.match(sitemap, /researchPosts\.map/);
+
+  const record = JSON.parse(read('app/services/_guide/pages.json'))[guideSlug];
+  assert.ok(record, 'published calendar and inbox service remains available');
+  assert.equal(new URL(record.url).pathname, `/services/${guideSlug}`);
+  assert.match(record.html, /id="handoff"/);
+  assert.match(record.html, /Check the slot against the source calendar before confirming/);
+  assert.match(record.html, /The client sets access, coverage hours and approval limits/);
+  assert.match(record.html, /href="https:\/\/overseasvirtualassistant\.com\/contact-us"/);
 });
