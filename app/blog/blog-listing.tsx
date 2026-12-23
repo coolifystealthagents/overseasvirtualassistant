@@ -1,3 +1,4 @@
+import { PostCover } from '../lib/post-cover';
 import guides from '../campaign-guides.json';
 import { notFound } from "next/navigation";
 import { Header, Footer } from "../components";
@@ -28,12 +29,13 @@ export function BlogListing({ page = 1 }: { page?: number }) {
           <div className="container">
             <div className="fleet-card-grid">
               {page === 1 &&
-                campaignPosts.map((p) => (
+                campaignPosts.map((p, index) => (
                   <a
                     className="fleet-card"
                     href={`/blog/${p.slug}`}
                     key={p.slug}
                   >
+                    <PostCover slug={p.slug} priority={index === 0} />
                     <h2>{p.title}</h2>
                     <p>{p.excerpt}</p>
                     <b>
@@ -45,7 +47,8 @@ export function BlogListing({ page = 1 }: { page?: number }) {
                 ))}
               {posts.map((p) => (
                 <a className="fleet-card" href={`/blog/${p.slug}`} key={p.slug}>
-                  <h2>{p.title}</h2>
+                  <PostCover slug={p.slug} />
+                    <h2>{p.title}</h2>
                   <p>{p.excerpt}</p>
                   <b>{p.minutes} min read</b>
                 </a>

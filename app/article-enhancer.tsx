@@ -14,7 +14,7 @@ export function ArticleEnhancer(){
    // The October 22 template already renders its own sticky desktop ToC and
    // mobile disclosure. Wrapping it again creates a second ToC and can move the
    // sticky panel outside the layout it was styled for.
-   if(root.querySelector('.oct22-side, .oct22-mobile-toc, .oct22-layout'))return;
+   if(root.closest('.editorial-layout') || root.querySelector('.oct22-side, .oct22-mobile-toc, .oct22-layout'))return;
    const heads=[...root.querySelectorAll<HTMLElement>('h2')];if(heads.length<1)return;
    root.classList.add('editorial-prose');
    const parent=root.parentElement; if(!parent)return;
