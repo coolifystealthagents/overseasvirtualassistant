@@ -42,6 +42,11 @@
 
 /* Preserve space for the landing page sections while the contact form renders.
    The browser lays out the off-screen sections as readers approach them. */
+.rf-contact .rf-contact-copy,
+.rf-contact .sa-form-card {
+  contain: layout style;
+}
+
 @supports (content-visibility: auto) {
   @media (max-width: 480px) {
     .rf-contact > .rf-team,

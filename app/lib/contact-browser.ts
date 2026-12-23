@@ -37,15 +37,36 @@ function updateReferral(form: HTMLFormElement) {
   form.querySelector('.sa-error, button[type="submit"]')?.before(label);
 }
 
-export function mountContactForm(form: HTMLFormElement, endpoint: string, encoding: "json" | "form") {
+export function mountContactForm(form: HTMLFormElement, endpoint: string, encoding: "json" | "form", deferCountry = false) {
   let pending = false;
-  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+  let countryInitialized = false;
+  const initializeCountry = () => {
+    if (countryInitialized) return;
+    countryInitialized = true;
+    const select = countrySelect(form);
+    if (select?.value !== "+1|US") return;
+    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+    if (timeZoneCodes[zone]) select.value = timeZoneCodes[zone];
+  };
+  // Time-zone resolution can initialize ICU on a cold browser. The phone
+  // selector is below the first viewport on mobile, so initialize its default
+  // as it becomes visible, or before the user first interacts with the form.
   const select = countrySelect(form);
-  if (select && select.value === "+1|US" && timeZoneCodes[zone]) {
-    select.value = timeZoneCodes[zone];
-  }
+  const countryObserver = deferCountry && select && typeof IntersectionObserver !== "undefined"
+    ? new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        countryObserver?.disconnect();
+        initializeCountry();
+      }
+    })
+    : undefined;
+  if (countryObserver && select) countryObserver.observe(select);
+  const countryTimer = deferCountry && !countryObserver ? afterContactPaint(initializeCountry) : undefined;
+  if (!deferCountry) initializeCountry();
+  form.addEventListener("focusin", initializeCountry, { once: true });
 
   function change(event: Event) {
+    if (event.target === select) countryInitialized = true;
     if (event.target instanceof HTMLSelectElement && event.target.name === "referral") {
       updateReferral(form);
     }
@@ -57,6 +78,7 @@ export function mountContactForm(form: HTMLFormElement, endpoint: string, encodi
   async function submit(event: SubmitEvent) {
     event.preventDefault();
     if (pending) return;
+    initializeCountry();
     updateReferral(form);
     if (!form.reportValidity()) return;
     const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
@@ -123,6 +145,9 @@ export function mountContactForm(form: HTMLFormElement, endpoint: string, encodi
 
   form.addEventListener("submit", submit);
   return () => {
+    countryTimer?.();
+    countryObserver?.disconnect();
+    form.removeEventListener("focusin", initializeCountry);
     form.removeEventListener("change", change);
     form.removeEventListener("submit", submit);
   };
@@ -189,10 +214,53 @@ export function mountContactDocument() {
       history.replaceState(null, "", "#main-content");
     });
   }
-  mountCtaTracking();
+  // The tracker reads these IDs before it initializes. Do the DOM traversal
+  // in its own task after the first paint, or immediately on early interaction.
+  let ctasMounted = false;
+  const labelCtas = () => {
+    if (ctasMounted) return;
+    ctasMounted = true;
+    document.removeEventListener("pointerdown", labelCtas, true);
+    document.removeEventListener("keydown", labelCtas, true);
+    mountCtaTracking();
+  };
+  document.addEventListener("pointerdown", labelCtas, { capture: true, once: true });
+  document.addEventListener("keydown", labelCtas, { capture: true, once: true });
+  afterContactPaint(labelCtas);
 
   const form = document.querySelector<HTMLFormElement>("#contactPageForm[data-contact-endpoint]");
   if (form && form.dataset.contactEndpoint) {
-    mountContactForm(form, form.dataset.contactEndpoint, form.dataset.contactEncoding === "form" ? "form" : "json");
+    mountContactForm(form, form.dataset.contactEndpoint, form.dataset.contactEncoding === "form" ? "form" : "json", true);
   }
+  return labelCtas;
+}
+
+// Let the browser finish the next rendering opportunity before scheduling
+// independent startup work. A timer also covers background or hidden tabs.
+function afterContactPaint(task: () => void) {
+  let timer = window.setTimeout(run, 200);
+  let idle: number | undefined;
+  const frame = window.requestAnimationFrame(() => {
+    window.clearTimeout(timer);
+    if (typeof window.requestIdleCallback === "function") {
+      idle = window.requestIdleCallback(run, { timeout: 100 });
+    } else {
+      timer = window.setTimeout(run, 0);
+    }
+  });
+  let called = false;
+  function run() {
+    if (called) return;
+    called = true;
+    window.clearTimeout(timer);
+    window.cancelAnimationFrame(frame);
+    if (idle !== undefined) window.cancelIdleCallback(idle);
+    task();
+  }
+  return () => {
+    called = true;
+    window.clearTimeout(timer);
+    window.cancelAnimationFrame(frame);
+    if (idle !== undefined) window.cancelIdleCallback(idle);
+  };
 }
