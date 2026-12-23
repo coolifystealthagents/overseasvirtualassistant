@@ -7,6 +7,8 @@ const clean=(value:string)=>value.replace(/[—–]/g,', ').replace(/\s*--\s*/g,
 export function ArticleEnhancer(){
  const [items,setItems]=useState<Item[]>([]); const [active,setActive]=useState(''); const [host,setHost]=useState<HTMLElement|null>(null);
  useEffect(()=>{
+   // The contact page already renders editorially normalized copy and has no article contents.
+   if(document.querySelector('main.rf-contact'))return;
    const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node:Node|null;
    while((node=walker.nextNode())){const p=node.parentElement;if(!p||['SCRIPT','STYLE','TEXTAREA','CODE','PRE'].includes(p.tagName))continue;const next=clean(node.textContent||'');if(next!==node.textContent)node.textContent=next}
    const detail=/^\/(blog|research)\/[^/]+\/?$/.test(window.location.pathname);if(!detail)return;

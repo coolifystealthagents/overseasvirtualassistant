@@ -1,5 +1,6 @@
 import { AcrClient } from './acr-client';
 import Script from 'next/script';
+import analytics from './lib/analytics-config.json';
 import './globals.css';
 import './v3.css';
 import './_refresh/refresh.css';
@@ -39,12 +40,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     description: 'Guides and staffing plans for hiring Filipino virtual assistants based in the Philippines.',
     publisher: { '@id': `${site.url}/#organization` },
   };
-  return <html lang="en"><head><link rel="preload" href="/refresh/cabinet-grotesk-400.woff2" as="font" type="font/woff2" crossOrigin="anonymous"/><link rel="preload" href="/refresh/cabinet-grotesk-700.woff2" as="font" type="font/woff2" crossOrigin="anonymous"/></head><body><SkipLink/><JsonLd data={organization}/><JsonLd data={webSite}/>{children}<ArticleEnhancer/><AcrClient/><Script id="acr-tracker-config" strategy="beforeInteractive">{`window.ACR_TRACKER_CONFIG={siteId:'overseas-virtual-assistant',endpoint:'/ingest/track',debug:false,funnelSteps:[{path:'/contact-us',step:1,label:'Form Page',event:'funnel_form_page'},{path:'/contact',step:1,label:'Form Page',event:'funnel_form_page'},{path:'/thank-you',step:2,label:'Form Submitted',event:'funnel_form_submitted'},{path:'/thanks-whats-next',step:3,label:'Booking Confirmed',event:'funnel_booking_confirmed'}]};`}</Script><Script src="https://acrtracking.stealthagents.us/v1/tracker.js" strategy="afterInteractive"/>
+  return <html lang="en"><head><link rel="preload" href="/refresh/cabinet-grotesk-400.woff2" as="font" type="font/woff2" crossOrigin="anonymous"/><link rel="preload" href="/refresh/cabinet-grotesk-700.woff2" as="font" type="font/woff2" crossOrigin="anonymous"/></head><body><SkipLink/><JsonLd data={organization}/><JsonLd data={webSite}/>{children}<ArticleEnhancer/><AcrClient/><Script id="acr-tracker-config" strategy="beforeInteractive">{`window.ACR_TRACKER_CONFIG=${JSON.stringify(analytics.acr)};`}</Script><Script src={analytics.acrScript} strategy="afterInteractive"/>
   <Script
     id="databull-analytics"
-    src="https://databull.stealthagents.us/js/script.js"
-    data-website-id="dc_cbc53hqg74kjji"
-    data-domain="overseasvirtualassistant.com"
+    src={analytics.databull.script}
+    data-website-id={analytics.databull.websiteId}
+    data-domain={analytics.databull.domain}
     strategy="afterInteractive"
   /></body></html>;
 }
