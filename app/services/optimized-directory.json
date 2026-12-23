@@ -1,0 +1,285 @@
+[
+  {
+    "name": "Executive administration",
+    "items": [
+      {
+        "path": "/services/crm-management-virtual-assistant",
+        "title": "CRM Management and Pipeline Tracking Support",
+        "description": "Track CRM contacts, deal stages and outstanding pipeline actions.",
+        "image": "/service-photos/services--crm-management-virtual-assistant-6c8757ef-240.webp"
+      },
+      {
+        "path": "/services/real-estate-crm-management-assistant",
+        "title": "Real Estate CRM and Lead Follow-Up Virtual Assistant",
+        "description": "Maintain real estate CRM records and prepare approved lead follow-up.",
+        "image": "/service-photos/services--real-estate-crm-management-assistant-08d4dfb0-240.webp"
+      },
+      {
+        "path": "/services/executive-assistance",
+        "title": "Executive Assistance",
+        "description": "Coordinate executive calendars, correspondence and operating priorities.",
+        "image": "/service-photos/services--executive-assistance-57767ebe-240.webp"
+      },
+      {
+        "path": "/services/calendar-and-inbox-management",
+        "title": "Calendar and Inbox Management",
+        "description": "Maintain calendar and inbox queues under approved scheduling rules.",
+        "image": "/service-photos/services--calendar-and-inbox-management-27c4eab5-240.webp"
+      },
+      {
+        "path": "/services/travel-and-expense-support",
+        "title": "Travel and Expense Support",
+        "description": "Prepare travel itineraries and expense records for authorized review.",
+        "image": "/service-photos/services--travel-and-expense-support-c92b67f8-240.webp"
+      }
+    ]
+  },
+  {
+    "name": "Property support",
+    "items": [
+      {
+        "path": "/services/real-estate-listing-management-va",
+        "title": "Listing Management and MLS Entry Support",
+        "description": "Enter approved listing details and coordinate MLS updates for review.",
+        "image": "/service-photos/services--real-estate-listing-management-va-14b5acdd-240.webp"
+      },
+      {
+        "path": "/services/real-estate-lead-follow-up-va",
+        "title": "Lead Follow-Up and Nurturing for Real Estate Teams",
+        "description": "Record incoming leads and coordinate approved follow-up sequences.",
+        "image": "/service-photos/services--real-estate-lead-follow-up-va-de0cd58d-240.webp"
+      },
+      {
+        "path": "/services/real-estate-transaction-coordination-virtual-assistant",
+        "title": "Real Estate Transaction Coordination Virtual Assistant",
+        "description": "Maintain real estate transaction document checklists and open-item records.",
+        "image": "/service-photos/services--real-estate-transaction-coordination-virtual-assistant-cbcb6a30-240.webp"
+      },
+      {
+        "path": "/services/real-estate-social-media-virtual-assistant",
+        "title": "Real Estate Social Media and Newsletter Virtual Assistant",
+        "description": "Prepare approved property posts and newsletter materials for review.",
+        "image": "/service-photos/services--real-estate-social-media-virtual-assistant-947ae40f-240.webp"
+      },
+      {
+        "path": "/services/real-estate-appointment-scheduling-assistant",
+        "title": "Real Estate Showing and Appointment Scheduling Assistant",
+        "description": "Coordinate approved showing and open-house appointments and confirmations.",
+        "image": "/service-photos/services--real-estate-appointment-scheduling-assistant-3a9a687e-240.webp"
+      },
+      {
+        "path": "/services/real-estate-virtual-assistance",
+        "title": "Real Estate Virtual Assistance",
+        "description": "Organize recurring real estate administrative requests and records.",
+        "image": "/service-photos/services--real-estate-virtual-assistance-a4cdc490-240.webp"
+      }
+    ]
+  },
+  {
+    "name": "Practice administration",
+    "items": [
+      {
+        "path": "/services/healthcare-appointment-scheduling-virtual-assistant",
+        "title": "Appointment Scheduling and Calendar Coordination for Healthcare Practices",
+        "description": "Coordinate approved multi-provider scheduling and appointment handoffs.",
+        "image": "/service-photos/services--healthcare-appointment-scheduling-virtual-assistant-094ce81a-240.webp"
+      },
+      {
+        "path": "/services/healthcare-billing-follow-up-virtual-assistant",
+        "title": "Billing Follow-Up and Revenue Cycle Admin Support",
+        "description": "Track unpaid claim records and prepare billing follow-up documentation.",
+        "image": "/service-photos/services--healthcare-billing-follow-up-virtual-assistant-da3ba388-240.webp"
+      },
+      {
+        "path": "/services/virtual-admin-assistant-for-patient-communications",
+        "title": "Phone, Email, and Patient Message Management",
+        "description": "Log approved patient calls, emails and messages for practice review.",
+        "image": "/service-photos/services--virtual-admin-assistant-for-patient-communications-4212538f-240.webp"
+      },
+      {
+        "path": "/services/law-firm-intake-coordination-virtual-assistant",
+        "title": "Virtual Legal Intake Coordination for Law Firms",
+        "description": "Capture legal inquiry details and route intake requests to responsible staff.",
+        "image": "/service-photos/services--law-firm-intake-coordination-virtual-assistant-66524a6a-240.webp"
+      },
+      {
+        "path": "/services/medical-administrative-assistance",
+        "title": "Medical Administrative Assistance",
+        "description": "Organize approved healthcare records and administrative coordination tasks.",
+        "image": "/service-photos/services--medical-administrative-assistance-17578f6a-240.webp"
+      },
+      {
+        "path": "/services/legal-administrative-assistance",
+        "title": "Legal Administrative Assistance",
+        "description": "Prepare legal-office document and administrative intake records for review.",
+        "image": "/service-photos/services--legal-administrative-assistance-5aa1f7f3-240.webp"
+      }
+    ]
+  },
+  {
+    "name": "Recruitment & HR",
+    "items": [
+      {
+        "path": "/services/hr-virtual-assistant",
+        "title": "Remote HR Virtual Administrative Assistant Services",
+        "description": "Coordinate approved HR administrative queues and employee records.",
+        "image": "/service-photos/services--hr-virtual-assistant-327fe015-240.webp"
+      },
+      {
+        "path": "/services/employee-records-management",
+        "title": "HR Employee Records Tracking and Document Management",
+        "description": "Maintain personnel document inventories within authorized access rules.",
+        "image": "/service-photos/services--employee-records-management-bb6364bc-240.webp"
+      },
+      {
+        "path": "/services/recruitment-logistics-support",
+        "title": "Recruitment Logistics Support for Recruiters",
+        "description": "Coordinate recruiting schedules, candidate records and interview handoffs.",
+        "image": "/service-photos/services--recruitment-logistics-support-076b18a6-240.webp"
+      },
+      {
+        "path": "/services/recruiting-coordination",
+        "title": "Recruiting Coordination",
+        "description": "Track candidate communications and recruitment process status.",
+        "image": "/service-photos/services--recruiting-coordination-1592e365-240.webp"
+      }
+    ]
+  },
+  {
+    "name": "Commerce & operations",
+    "items": [
+      {
+        "path": "/services/customer-support-virtual-assistant",
+        "title": "Customer Support Virtual Assistant",
+        "description": "Handle approved customer inquiries and document follow-up or escalation.",
+        "image": "/service-photos/services--customer-support-virtual-assistant-38839215-240.webp"
+      },
+      {
+        "path": "/services/virtual-assistant-for-invoice-processing",
+        "title": "Invoice Processing Virtual Assistant for Billing and Payment Tracking",
+        "description": "Prepare invoice records and maintain payment tracking information.",
+        "image": "/service-photos/services--virtual-assistant-for-invoice-processing-39a01b00-240.webp"
+      },
+      {
+        "path": "/services/data-entry-outsourcing-services",
+        "title": "Data Entry Outsourcing Services",
+        "description": "Enter and organize approved source data and clean structured spreadsheets.",
+        "image": "/service-photos/services--data-entry-outsourcing-services-a8bb28cd-240.webp"
+      },
+      {
+        "path": "/services/moderation-reporting-and-oversight",
+        "title": "Tech-Enabled Moderation Reporting and Governance Oversight",
+        "description": "Compile defined moderation indicators and prepare governance records for review.",
+        "image": "/service-photos/services--moderation-reporting-and-oversight-e4941280-240.webp"
+      },
+      {
+        "path": "/services/supply-chain-reporting",
+        "title": "Supply Management Data Analysis and Reporting",
+        "description": "Prepare approved procurement and supply-management reports.",
+        "image": "/service-photos/services--supply-chain-reporting-410ecc99-240.webp"
+      },
+      {
+        "path": "/services/procurement-virtual-assistant",
+        "title": "Procurement Support Virtual Assistants",
+        "description": "Track purchase-order requests and approved supplier communications.",
+        "image": "/service-photos/services--procurement-virtual-assistant-01230d1f-240.webp"
+      },
+      {
+        "path": "/services/inventory-control-assistant",
+        "title": "Inventory Control Virtual Assistants",
+        "description": "Maintain inventory records and flag stock exceptions for review.",
+        "image": "/service-photos/services--inventory-control-assistant-99d637ff-240.webp"
+      },
+      {
+        "path": "/services/inbound-call-center-services",
+        "title": "Inbound Call Center Services",
+        "description": "Log inbound calls and route requests according to approved instructions.",
+        "image": "/service-photos/services--inbound-call-center-services-2208b4c5-240.webp"
+      },
+      {
+        "path": "/services/amazon-seller-support-virtual-assistant",
+        "title": "Amazon Seller Support Virtual Assistant Service",
+        "description": "Maintain approved Amazon product records and listing updates.",
+        "image": "/service-photos/services--amazon-seller-support-virtual-assistant-a8c0e5d7-240.webp"
+      },
+      {
+        "path": "/services/virtual-assistant-ebay-lister",
+        "title": "Virtual Assistant for eBay Sellers",
+        "description": "Prepare approved eBay listings and maintain product information.",
+        "image": "/service-photos/services--virtual-assistant-ebay-lister-dfc760db-240.webp"
+      },
+      {
+        "path": "/services/research-and-data-support",
+        "title": "Research and Data Support",
+        "description": "Gather approved supplier, product and competitor research with source notes.",
+        "image": "/service-photos/services--research-and-data-support-64889dc3-240.webp"
+      },
+      {
+        "path": "/services/hubspot-operations-virtual-assistant",
+        "title": "HubSpot Operations and Client Reporting Support",
+        "description": "Maintain HubSpot operating records and prepare client-reporting updates.",
+        "image": "/service-photos/services--hubspot-operations-virtual-assistant-6bdf5952-240.webp"
+      },
+      {
+        "path": "/services/rfp-preparation-support",
+        "title": "RFP Preparation and Documentation Support",
+        "description": "Organize RFP source documents and submission-readiness checklists.",
+        "image": "/service-photos/services--rfp-preparation-support-8349a949-240.webp"
+      },
+      {
+        "path": "/services/supplier-communication-management",
+        "title": "Supplier and Stakeholder Communication Management",
+        "description": "Coordinate supplier inquiries and record outstanding stakeholder responses.",
+        "image": "/service-photos/services--supplier-communication-management-f5902b74-240.webp"
+      },
+      {
+        "path": "/services/lead-follow-up-virtual-assistant",
+        "title": "Lead and Client Follow-Up Automation Support",
+        "description": "Maintain approved follow-up sequences and record outstanding exceptions.",
+        "image": "/service-photos/services--lead-follow-up-virtual-assistant-db27f9b0-240.webp"
+      },
+      {
+        "path": "/services/virtual-assistant-cold-caller",
+        "title": "Cold Calling Virtual Assistant Services",
+        "description": "Coordinate approved outbound calls and record lead qualification details.",
+        "image": "/service-photos/services--virtual-assistant-cold-caller-e02b429c-240.webp"
+      },
+      {
+        "path": "/services/virtual-assistant-for-invoice-reconciliation",
+        "title": "Invoice Reconciliation Virtual Assistant Service",
+        "description": "Prepare invoice matching worksheets and flag unresolved differences.",
+        "image": "/service-photos/services--virtual-assistant-for-invoice-reconciliation-86be43af-240.webp"
+      },
+      {
+        "path": "/services/virtual-assistant-for-social-media-analytics",
+        "title": "Social Media Analytics and Reporting Virtual Assistant",
+        "description": "Compile approved social metrics and prepare reporting updates.",
+        "image": "/service-photos/services--virtual-assistant-for-social-media-analytics-48b2faaa-240.webp"
+      },
+      {
+        "path": "/services/outsourced-competitor-monitoring-desk",
+        "title": "Outsourced Competitor Monitoring Desk Support via Remote Virtual Assistants",
+        "description": "Track public competitor information using agreed monitoring criteria.",
+        "image": "/service-photos/services--outsourced-competitor-monitoring-desk-aa5f0c9d-240.webp"
+      },
+      {
+        "path": "/services/outsourced-payroll-data-entry",
+        "title": "Outsourced Payroll Data Entry Support",
+        "description": "Enter approved timesheet and payroll data for authorized review.",
+        "image": "/service-photos/services--outsourced-payroll-data-entry-27993289-240.webp"
+      },
+      {
+        "path": "/services/ecommerce-virtual-assistance",
+        "title": "Ecommerce Virtual Assistance",
+        "description": "Coordinate ecommerce order, customer and product administration.",
+        "image": "/service-photos/services--ecommerce-virtual-assistance-abf4a137-240.webp"
+      },
+      {
+        "path": "/services/podcast-administration",
+        "title": "Podcast Administration",
+        "description": "Maintain podcast scheduling, production checklists and approved publishing handoffs.",
+        "image": "/service-photos/services--podcast-administration-7db01954-240.webp"
+      }
+    ]
+  }
+]

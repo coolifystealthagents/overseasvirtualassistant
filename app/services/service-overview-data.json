@@ -1,0 +1,73 @@
+{
+  "heading": "Find the right work to hand over.",
+  "intro": "Choose practical overseas support for executive, operations and specialist office teams. Define coverage hours, approved systems and the work your team can review.",
+  "directory": "Overseas virtual assistant services",
+  "dirIntro": "Explore the work your team can delegate within an agreed scope.",
+  "scopeTitle": "A dependable overseas handoff",
+  "scopeIntro": "Agree on the expected output, access arrangements and the person responsible for reviewing each assignment.",
+  "scope": [
+    [
+      "Executive support, scheduling and customer coordination",
+      "Define recurring tasks, required inputs and approved communication procedures."
+    ],
+    [
+      "Operations, research, records and specialist administrative workflows",
+      "Organize records, track assigned work and bring open questions to the named reviewer."
+    ],
+    [
+      "Decisions and approvals",
+      "Access permissions, policy decisions, financial commitments and professional judgments stay with authorized staff."
+    ]
+  ],
+  "workflow": [
+    [
+      "Define the assignment",
+      "Start with a repeatable office workflow. Agree on workload, priorities and the expected output."
+    ],
+    [
+      "Match relevant experience",
+      "Discuss the systems, coverage hours and experience required for a realistic assignment."
+    ],
+    [
+      "Set up the handoff",
+      "Confirm approved tools, coverage hours and a named reviewer. Start with a representative assignment."
+    ],
+    [
+      "Review and refine",
+      "With your designated owner, review finished work, response timing and open issues before expanding the scope."
+    ]
+  ],
+  "faqIntro": "Set clear expectations for the assignment, permissions and review process.",
+  "faq": [
+    [
+      "Can we start with a repeatable office workflow?",
+      "Yes. Agree on the recurring tasks, expected output and named reviewer before adding related work."
+    ],
+    [
+      "Can the assistant use our existing systems?",
+      "Discuss approved tools, coverage hours and a named reviewer during scoping. Your team controls access and training."
+    ],
+    [
+      "Who approves the completed work?",
+      "Access permissions, policy decisions, financial commitments and professional judgments stay with authorized staff."
+    ],
+    [
+      "How should we prepare for the first conversation?",
+      "Bring the expected workload, a redacted example and the review criteria. Discuss how to review finished work, response timing and open issues."
+    ]
+  ],
+  "close": [
+    "Discuss the work you need to hand over.",
+    "Share your recurring tasks, systems, coverage requirements and review arrangements to establish a defined role."
+  ],
+  "ctaLabel": "Book a Free Consultation",
+  "heroId": "",
+  "ctaId": "",
+  "scopeCtaId": "",
+  "hero": {
+    "src": "/refresh/services-overview-20261117-1280.webp",
+    "alt": "A team leader discussing a work plan with colleagues",
+    "width": 1280,
+    "height": 853
+  }
+}
