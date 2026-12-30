@@ -5,7 +5,7 @@ import { Header, Footer } from "../components";
 import { blogPosts } from "../data";
 const PAGE_SIZE = 20;
 const campaignPosts = guides.map((post) => ({
-  slug: post.slug, title: post.title, excerpt: post.description, published: post.published, minutes: 7,
+  slug: post.slug, title: post.title, excerpt: post.description, published: post.published, minutes: 7, image: post.image,
 }));
 export function BlogListing({ page = 1 }: { page?: number }) {
   const total = Math.max(1, Math.ceil(blogPosts.length / PAGE_SIZE));
@@ -35,7 +35,7 @@ export function BlogListing({ page = 1 }: { page?: number }) {
                     href={`/blog/${p.slug}`}
                     key={p.slug}
                   >
-                    <PostCover slug={p.slug} priority={index === 0} />
+                    <PostCover slug={p.slug} priority={index === 0} fallback={p.image} />
                     <h2>{p.title}</h2>
                     <p>{p.excerpt}</p>
                     <b>

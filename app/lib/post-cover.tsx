@@ -11,7 +11,31 @@ export function PostCover({ slug, hero = false, priority = hero, className, fall
 }) {
   const cover = coverMap[slug];
   if (!cover) {
-    return fallback ? <img src={fallback.src} alt={fallback.alt} className={className} /> : null;
+    if (!fallback) return null;
+    return (
+      <img
+        src={fallback.src}
+        alt={fallback.alt}
+        className={className}
+        width={1200}
+        height={630}
+        loading={priority ? 'eager' : 'lazy'}
+        fetchPriority={priority ? 'high' : undefined}
+        decoding="async"
+        style={{
+          display: 'block',
+          width: '100%',
+          margin: className ? undefined : '0 auto 1rem',
+          borderRadius: className ? undefined : 8,
+          maxHeight: className ? undefined : 660,
+          maxWidth: '100%',
+          height: 'auto',
+          aspectRatio: '1200 / 630',
+          objectFit: className ? undefined : 'cover',
+          objectPosition: 'center',
+        }}
+      />
+    );
   }
 
   const path = `/post-covers-v1/${cover.id}`;
