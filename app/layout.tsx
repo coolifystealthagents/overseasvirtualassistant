@@ -11,6 +11,7 @@ import { ArticleEnhancer } from './article-enhancer';
 import { SkipLink } from './skip-link';
 
 import "./site-chrome-fixes.css";
+import "./typography.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
