@@ -1,0 +1,26 @@
+{
+  "policy": "plain-language-humanizer-2026-12-08",
+  "skill_commit": "a32f24407364c74c812b43c15926d638bee1e072",
+  "before_path": "publishing/humanizer/virtual-assistant-offshore.before.md",
+  "before_sha256": "7f510b524dd0628605657ae321a40256f91c076796f9ceb5e0048cd8b3a05a43",
+  "audit_path": "publishing/humanizer/virtual-assistant-offshore.audit.md",
+  "final_sha256": "83cd914de27d3a33cba118c8cd4fc96956b1c1edbfc8dec5a389548ab886af9d",
+  "passes": [
+    "humanize",
+    "audit",
+    "final_fix"
+  ],
+  "reviewed_sections": [
+    "virtual assistant offshore",
+    "What is an Offshore Virtual Assistant?",
+    "Key Qualities to Look For",
+    "Advantages of Hiring Offshore VAs",
+    "Common Concerns and How to Address Them",
+    "Tips for Successful Offshore VA Collaboration",
+    "FAQ",
+    "Why choose offshore virtual assistants over local options?"
+  ],
+  "unreviewed_sections": [],
+  "plain_language_review": true,
+  "facts_preserved": true
+}
