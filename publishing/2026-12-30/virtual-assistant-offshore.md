@@ -2,7 +2,7 @@
 title: "virtual assistant offshore"
 slug: "virtual-assistant-offshore"
 description: "Explore virtual assistant offshore with practical steps, examples, and checks for deciding how to apply it to your workflow."
-date: "2026-12-29"
+date: "2026-12-30"
 category: "blog"
 keyword: "virtual assistant offshore"
 canonical: "https://overseasvirtualassistant.com/blog/virtual-assistant-offshore"

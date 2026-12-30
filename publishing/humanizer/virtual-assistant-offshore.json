@@ -4,7 +4,7 @@
   "before_path": "publishing/humanizer/virtual-assistant-offshore.before.md",
   "before_sha256": "7f510b524dd0628605657ae321a40256f91c076796f9ceb5e0048cd8b3a05a43",
   "audit_path": "publishing/humanizer/virtual-assistant-offshore.audit.md",
-  "final_sha256": "83cd914de27d3a33cba118c8cd4fc96956b1c1edbfc8dec5a389548ab886af9d",
+  "final_sha256": "efc008c91a1fff4f5645ae8f997d14110bacf1aedf654fa2dc89101bc2db173d",
   "passes": [
     "humanize",
     "audit",

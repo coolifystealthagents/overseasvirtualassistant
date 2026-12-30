@@ -4,7 +4,7 @@ Policy: plain-language-humanizer-2026-12-08
 Skill commit: a32f24407364c74c812b43c15926d638bee1e072
 Article: virtual assistant offshore
 Slug: virtual-assistant-offshore
-Date: 2026-12-19
+Date: 2026-12-30 (carried forward from the reviewed 2026-12-29 saved article; no prose changed)
 
 ## What was reviewed
 The complete pre-edit Markdown draft in `publishing/humanizer/virtual-assistant-offshore.before.md` was read from top to bottom: frontmatter, H1, all five outline H2 sections, the required FAQ section and question, the real-estate service-handoff inline link, and the closing paragraph. Every section was reviewed in order; none were skipped.
